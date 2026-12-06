@@ -93,6 +93,7 @@ const Crossword = () => {
             {results.attempt ? 'View your results and leaderboard →' : 'Play for a score →'}
           </button>}
         </header>
+        <CrosswordLeaderboard results={results} />
         <div className="crossword-layout">
           <section className="crossword-play" aria-label="Crossword puzzle">
             <div className="crossword-selected" aria-live="polite">
@@ -147,7 +148,6 @@ const Crossword = () => {
             </section>)}
           </aside>
         </div>
-        <CrosswordLeaderboard results={results} />
       </main>
     </div>
   );
