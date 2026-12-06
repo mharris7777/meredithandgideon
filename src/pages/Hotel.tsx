@@ -35,7 +35,7 @@ const Hotel = () => (
         <div className="mb-16 md:mb-20">
           <p className="overline mb-4">Group Rate Details</p>
           <p className="body-text mb-6">
-            We've arranged a special group rate for Meredith & Gideon's wedding.
+            We've arranged a special group rate for our wedding weekend.
             This rate is available for stays between September 3-5, 2027.{" "}
             <a
               href="https://book.passkey.com/event/51375930/owner/10758828/home?utm_campaign=302124129"
