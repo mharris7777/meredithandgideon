@@ -10,7 +10,7 @@ const REGISTRY_URL =
 const categories = [
   {
     title: "Honeymoon Fund",
-    blurb: "Two weeks together across Japan and Vietnam.",
+    blurb: "We can't wait to travel to Japan and Vietnam. The gift of an experience during our honeymoon would mean so much to us.",
     icon: "✈️",
   },
 ];
