@@ -291,7 +291,7 @@ export const puzzle: { rows: number; cols: number; entries: Entry[] } = {
     },
     {
       "answer": "SINGING",
-      "clue": "Meredith’s talent that’s worth making a note of",
+      "clue": "Meredith's Hidden Talent",
       "row": 16,
       "col": 19,
       "direction": "down",
