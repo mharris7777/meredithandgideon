@@ -83,7 +83,7 @@ export const puzzle: { rows: number; cols: number; entries: Entry[] } = {
     },
     {
       "answer": "WEDDING",
-      "clue": "Big day linking the four wedding-wordplay answers",
+      "clue": "Big day linking the four wordplay answers",
       "row": 7,
       "col": 21,
       "direction": "across",
