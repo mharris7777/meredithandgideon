@@ -43,7 +43,7 @@ export const puzzle: { rows: number; cols: number; entries: Entry[] } = {
     },
     {
       "answer": "AISLEBETHERE",
-      "clue": "Wedding-day promise of attendance?",
+      "clue": "Promise of attendance that sounds like a Jackson 5 hit, with a path to the altar?",
       "row": 3,
       "col": 18,
       "direction": "down",
