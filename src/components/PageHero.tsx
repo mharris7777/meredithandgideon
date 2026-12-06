@@ -1,13 +1,13 @@
 import { motion } from "framer-motion";
 import photo81 from "@/assets/engagement/0081-cropped.jpg";
-import photo64 from "@/assets/engagement/0064-full.jpg";
+import photo17 from "@/assets/engagement/0017-cropped.jpg";
 import photo66 from "@/assets/engagement/0066-full.jpg";
 import { usePhotoLightbox, type Photo } from "@/components/PhotoLightbox";
 import "./PageHero.css";
 
 const photos: Photo[] = [
   { src: photo81, alt: "Meredith and Gideon embracing in the sunlit garden" },
-  { src: photo64, alt: "Meredith and Gideon smiling together beside a stone terrace" },
+  { src: photo17, alt: "Meredith and Gideon embracing among garden flowers" },
   { src: photo66, alt: "Meredith and Gideon standing together beside the lake" },
 ];
 
