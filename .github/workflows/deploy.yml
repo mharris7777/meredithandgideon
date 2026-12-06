@@ -34,7 +34,7 @@ jobs:
       - run: npm run build
         env:
           VITE_RSVP_ENDPOINT: https://script.google.com/macros/s/AKfycbyxQ7ZGuI9pdyd5CchDnrUXMLLruEG6OHtpFpsIPXSxofRi_QyKEnGvnOdvU1PkFtif/exec
-          GITHUB_PAGES_BASE: ${{ vars.GITHUB_PAGES_BASE || '/meredith-and-gideon-s-wedding-site/' }}
+          GITHUB_PAGES_BASE: /${{ github.event.repository.name }}/
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3

@@ -22,7 +22,7 @@ HeroSection, PageHero, PhotoGrid and their lightboxes import the six actual `src
 
 ## GitHub Pages and future custom domain
 
-In Settings → Pages, select GitHub Actions. Pull requests validate without deploying. Pushes to main build with `npm ci`, typecheck, test, and publish `dist`. The default Vite base is `/meredith-and-gideon-s-wedding-site/`. HashRouter keeps navigation and refresh working at `.../#/rsvp`, `.../#/hotel` and `.../#/registry` without a server fallback. Keep the hash in bookmarked routes. The 404 home link uses the router too.
+In Settings → Pages, select GitHub Actions. Pull requests validate without deploying. Pushes to main build with `npm ci`, typecheck, test, and publish `dist`. The default Vite base is `/meredithandgideon/`. HashRouter keeps navigation and refresh working at `.../#/rsvp`, `.../#/hotel` and `.../#/registry` without a server fallback. Keep the hash in bookmarked routes. The 404 home link uses the router too.
 
 When a custom domain is ready (no domain is configured by this change):
 
