@@ -1,12 +1,12 @@
 import { motion } from "framer-motion";
-import photo32 from "@/assets/engagement/0032-full.jpg";
+import photo81 from "@/assets/engagement/0081-cropped.jpg";
 import photo64 from "@/assets/engagement/0064-full.jpg";
 import photo66 from "@/assets/engagement/0066-full.jpg";
 import { usePhotoLightbox, type Photo } from "@/components/PhotoLightbox";
 import "./PageHero.css";
 
 const photos: Photo[] = [
-  { src: photo32, alt: "Black-and-white portrait of Meredith and Gideon holding hands beneath the trees" },
+  { src: photo81, alt: "Meredith and Gideon embracing in the sunlit garden" },
   { src: photo64, alt: "Meredith and Gideon smiling together beside a stone terrace" },
   { src: photo66, alt: "Meredith and Gideon standing together beside the lake" },
 ];
