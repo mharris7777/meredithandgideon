@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import CrosswordLeaderboard from '@/components/CrosswordLeaderboard';
+import CrosswordLeaderboard, { CrosswordCompetition } from '@/components/CrosswordLeaderboard';
 import { useCrosswordResults } from '@/lib/useCrosswordResults';
 import Navigation from '@/components/Navigation';
 import { puzzle, type Entry } from '@/lib/crossword-data';
@@ -89,11 +89,11 @@ const Crossword = () => {
           <h1>Meredith &amp; Gideon</h1>
           <p>How well do you know us? Solve all 33 clues.</p>
           <p className="crossword-hint">Tap a clue or square to begin. Selecting a connected clue shades its related answers. Use letters only—no spaces, accents, or punctuation.</p>
-          {results.configured && <button type="button" className="btn-ghost mt-4 text-sm" onClick={() => document.getElementById('crossword-results')?.scrollIntoView({ block: 'start' })}>
+          {results.configured && <button type="button" className="btn-ghost mt-4 text-sm" onClick={() => document.getElementById(results.attempt ? 'crossword-leaderboard' : 'crossword-results')?.scrollIntoView({ block: 'start' })}>
             {results.attempt ? 'View your results and leaderboard →' : 'Play for a score →'}
           </button>}
         </header>
-        <CrosswordLeaderboard results={results} />
+        <CrosswordCompetition results={results} />
         <div className="crossword-layout">
           <section className="crossword-play" aria-label="Crossword puzzle">
             <div className="crossword-selected" aria-live="polite">
@@ -148,6 +148,7 @@ const Crossword = () => {
             </section>)}
           </aside>
         </div>
+        <CrosswordLeaderboard results={results} />
       </main>
     </div>
   );

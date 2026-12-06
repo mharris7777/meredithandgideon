@@ -3,7 +3,7 @@ import { formatTime } from '@/lib/crossword-results';
 import type { useCrosswordResults } from '@/lib/useCrosswordResults';
 import './CrosswordLeaderboard.css';
 type Props = { results: ReturnType<typeof useCrosswordResults> };
-const CrosswordLeaderboard = ({ results }: Props) => {
+export const CrosswordCompetition = ({ results }: Props) => {
   const [name, setName] = useState('');
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [clock, setClock] = useState(Date.now());
@@ -12,10 +12,9 @@ const CrosswordLeaderboard = ({ results }: Props) => {
   if (!results.configured) return null;
   const start = async (event: FormEvent) => { event.preventDefault(); await results.start(name); setConfirmSubmit(false); };
   const elapsed = a?.submittedAt ? a.elapsedSeconds : a ? Math.max(0, Math.floor((clock - a.startedAt) / 1000)) : 0;
-  return <section id="crossword-results" className="crossword-leaderboard" aria-labelledby="leaderboard-heading">
+  return <section id="crossword-results" className="crossword-leaderboard crossword-competition" aria-label="Friendly competition">
     <div className="crossword-ranking-entry">
       <p className="overline">A friendly competition</p>
-      <h2>How well do you know us?</h2>
       {!a || a.submittedAt ? <>
         {a?.submittedAt && <p className="crossword-score" role="status">{a.displayName}: {a.correctWords}/{a.totalWords} correct · {a.checks} checks · {formatTime(a.elapsedSeconds)}</p>}
         <p>Choose a display name to join the leaderboard. Starting a ranked attempt clears this puzzle and starts a new timer.</p>
@@ -37,6 +36,13 @@ const CrosswordLeaderboard = ({ results }: Props) => {
       </>}
       {results.error && <div role="alert"><p>{results.error}</p>{a && !a.submittedAt && <button type="button" disabled={results.busy} className="btn-ghost" onClick={() => void results.retrySave()}>Retry</button>}{a && !a.submittedAt && <button type="button" className="btn-ghost" onClick={results.abandon}>Continue without leaderboard</button>}</div>}
     </div>
+  </section>;
+};
+
+const CrosswordLeaderboard = ({ results }: Props) => {
+  const a = results.attempt;
+  if (!results.configured) return null;
+  return <section id="crossword-leaderboard" className="crossword-leaderboard" aria-labelledby="leaderboard-heading">
     <div>
       <div className="crossword-board-heading"><h2 id="leaderboard-heading">Leaderboard</h2><button type="button" className="btn-ghost" onClick={() => void results.refreshBoard()}>Refresh</button></div>
       <p className="crossword-ranking-note">Most correct words first, then fewer checks, then fastest time. Showing the top 50 submitted attempts.</p>
