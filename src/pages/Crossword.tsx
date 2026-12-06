@@ -84,6 +84,7 @@ const Crossword = () => {
     <div className="crossword-page min-h-screen homepage-gradient">
       <Navigation />
       <main className="crossword-main">
+        <div className={`crossword-intro${results.configured ? ' crossword-intro-with-competition' : ''}`}>
         <header className="crossword-heading">
           <p className="overline">ACROSS OUR UNIVERSE</p>
           <h1>Meredith &amp; Gideon</h1>
@@ -94,6 +95,7 @@ const Crossword = () => {
           </button>}
         </header>
         <CrosswordCompetition results={results} />
+        </div>
         <div className="crossword-layout">
           <section className="crossword-play" aria-label="Crossword puzzle">
             <div className="crossword-selected" aria-live="polite">
