@@ -53,7 +53,7 @@ export const puzzle: { rows: number; cols: number; entries: Entry[] } = {
     },
     {
       "answer": "SEALEDWITHAKISS",
-      "clue": "Made official at the altar—with a smooch?",
+      "clue": "Envelope closure, or final step at the altar?",
       "row": 0,
       "col": 25,
       "direction": "down",
