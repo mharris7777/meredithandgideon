@@ -16,6 +16,20 @@ const Index = () => (
       <RegistrySection />
     </div>
     <FooterRSVP />
+    <div className="flex justify-center px-6 pt-4 pb-10">
+      <button
+        type="button"
+        className="btn-outline"
+        onClick={() => {
+          const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+          document.querySelector<HTMLAnchorElement>("nav a")?.focus({ preventScroll: true });
+        }}
+      >
+        <span aria-hidden="true" className="mr-2">↑</span>
+        Scroll to top
+      </button>
+    </div>
   </div>
 );
 
