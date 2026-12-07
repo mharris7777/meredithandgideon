@@ -25,7 +25,6 @@ export default function CrosswordCelebration({ open, onOpenChange, elapsed }: Pr
       <DialogDescription className="crossword-celebration-description">
         Every answer is correct. You know us by heart!
         <span className="crossword-finish-time">Your time: <strong>{formatTime(elapsed ?? 0)}</strong></span>
-        <span className="crossword-time-label">minutes:seconds, including breaks</span>
       </DialogDescription>
       <DialogClose className="btn-outline">Back to the puzzle</DialogClose>
     </DialogContent>
