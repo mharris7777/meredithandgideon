@@ -75,6 +75,15 @@ const Crossword = () => {
     const next = currentCells[Math.max(0, Math.min(currentCells.length - 1, currentCells.indexOf(activeCell) + delta))];
     focusCell(next);
   };
+  const nextClue = () => {
+    const entries = sorted.filter(entry => entry.direction === selected.direction);
+    const next = entries[(entries.findIndex(entry => entry.id === selected.id) + 1) % entries.length];
+    chooseEntry(next);
+    if (!window.matchMedia('(pointer: coarse)').matches) {
+      const key = entryCells(next).find(cell => !letters[cell]) ?? entryCells(next)[0];
+      requestAnimationFrame(() => focusCell(key));
+    }
+  };
   const onGridKey = (event: KeyboardEvent<HTMLDivElement>) => {
     if (answerLocked && (/^[a-zA-Z]$/.test(event.key) || event.key === "Backspace" || event.key === "Delete")) { event.preventDefault(); return; }
     if (/^[a-zA-Z]$/.test(event.key)) {
@@ -97,7 +106,9 @@ const Crossword = () => {
         setSelected(entry);
         focusCell(keys[Math.max(0, Math.min(keys.length - 1, keys.indexOf(activeCell) + delta))]);
       }
-    } else if (event.key === ' ' || event.key === 'Enter') {
+    } else if (event.key === 'Enter') {
+      event.preventDefault(); nextClue();
+    } else if (event.key === ' ') {
       event.preventDefault(); chooseCell(activeCell);
     }
   };
@@ -157,6 +168,7 @@ const Crossword = () => {
             </div>
             <input ref={mobileInputRef} disabled={answerLocked} className="sr-only" tabIndex={-1}
               aria-label={`Answer for ${selected.number} ${selected.direction}`} value={currentCells.map(key => letters[key] || ' ').join('').trimEnd()}
+              onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); nextClue(); } }}
               onChange={event => writeAnswer(event.target.value)} autoComplete="off" autoCapitalize="characters" spellCheck={false} />
             <div className="crossword-actions">
               <button type="button" className="btn-outline" disabled={results.busy} onClick={async () => { if (checked) setChecked(false); else if (await results.check()) setChecked(true); }}>{checked ? 'Hide checks' : 'Check answers'}</button>
