@@ -15,11 +15,8 @@ const TravelSection = () => (
         We've reserved a block of rooms at the Teaneck Marriott at Glenpointe. Rooms are available from September 3–5, 2027.
       </p>
       <Link to="/hotel" className="btn-ghost">
-        Teaneck Marriott at Glenpointe →
+        Book here →
       </Link>
-      <p className="text-lg md:text-xl lg:text-2xl text-muted-foreground mt-3 font-serif">
-        100 Frank W. Burr Blvd, Teaneck, NJ 07666
-      </p>
     </motion.div>
   </section>
 );
