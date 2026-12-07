@@ -138,7 +138,7 @@ export const puzzle: { rows: number; cols: number; entries: Entry[] } = {
     },
     {
       "answer": "DRAKE",
-      "clue": "Do it for the Graham (G - Celebrity)",
+      "clue": "Tuscan Leather Rapper (G - Celebrity)",
       "row": 15,
       "col": 24,
       "direction": "down",
