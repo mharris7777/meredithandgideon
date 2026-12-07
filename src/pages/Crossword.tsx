@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import CrosswordLeaderboard, { CrosswordCompetition } from '@/components/CrosswordLeaderboard';
 import { useCrosswordResults } from '@/lib/useCrosswordResults';
+import CrosswordCelebration from '@/components/CrosswordCelebration';
+import { useCrosswordCelebration } from '@/lib/useCrosswordCelebration';
 import Navigation from '@/components/Navigation';
 import { puzzle, type Entry } from '@/lib/crossword-data';
 import { cellKey, entryCells, solution, memberships, numbers, STORAGE_KEY, readProgress, cleanAnswer, themeCells } from '@/lib/crossword';
@@ -14,15 +16,18 @@ const Crossword = () => {
   const [activeCell, setActiveCell] = useState(entryCells(first)[0]);
   const [checked, setChecked] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
+  const mobileInputRef = useRef<HTMLInputElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const layoutRef = useRef<HTMLDivElement>(null);
-  const results = useCrosswordResults(letters, setLetters, () => { setLetters({}); setChecked(false); requestAnimationFrame(() => gridRef.current?.scrollIntoView({ block: "center" })); });
+  const results = useCrosswordResults(letters, setLetters, () => { celebration.reset(); setLetters({}); setChecked(false); requestAnimationFrame(() => gridRef.current?.scrollIntoView({ block: "center" })); });
   const scoreSubmitted = Boolean(results.attempt?.submittedAt);
   const answerLocked = scoreSubmitted || Boolean(results.attempt && (!results.ready || results.busy));
   const currentCells = entryCells(selected);
   const themeSelected = selected.theme === "wedding";
   const filled = Object.keys(letters).filter(key => solution[key] && letters[key]).length;
   const complete = Object.entries(solution).every(([key, value]) => letters[key] === value);
+
+  const celebration = useCrosswordCelebration(complete, results.attempt?.startedAt);
 
   useEffect(() => {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(letters)); } catch { /* The puzzle still works without storage. */ }
@@ -44,11 +49,19 @@ const Crossword = () => {
     return () => observer.disconnect();
   }, []);
 
+  const focusMobileKeyboard = () => {
+    if (window.matchMedia('(pointer: coarse)').matches && !answerLocked) {
+      mobileInputRef.current?.focus({ preventScroll: true });
+      requestAnimationFrame(() => mobileInputRef.current?.select());
+    }
+  };
   const chooseEntry = (entry: Entry) => {
+    focusMobileKeyboard();
     setSelected(entry);
     setActiveCell(entryCells(entry).find(key => !letters[key]) ?? entryCells(entry)[0]);
   };
   const chooseCell = (key: string) => {
+    focusMobileKeyboard();
     const choices = memberships[key];
     const same = choices.find(entry => entry.direction === selected.direction) ?? choices[0];
     setSelected(key === activeCell && choices.length > 1 ? choices.find(entry => entry.id !== selected.id) ?? same : same);
@@ -66,6 +79,7 @@ const Crossword = () => {
     if (answerLocked && (/^[a-zA-Z]$/.test(event.key) || event.key === "Backspace" || event.key === "Delete")) { event.preventDefault(); return; }
     if (/^[a-zA-Z]$/.test(event.key)) {
       event.preventDefault();
+      celebration.begin();
       setLetters(previous => ({ ...previous, [activeCell]: event.key.toUpperCase() }));
       moveInWord(1);
     } else if (event.key === 'Backspace' || event.key === 'Delete') {
@@ -89,6 +103,7 @@ const Crossword = () => {
   };
   const writeAnswer = (text: string) => {
     if (answerLocked) return;
+    celebration.begin();
     const answer = cleanAnswer(text).slice(0, selected.answer.length);
     setLetters(previous => {
       const next = { ...previous };
@@ -100,6 +115,7 @@ const Crossword = () => {
   return (
     <div className="crossword-page min-h-screen homepage-gradient">
       <Navigation />
+      <CrosswordCelebration open={celebration.open} onOpenChange={celebration.setOpen} elapsed={celebration.elapsed} />
       <main className="crossword-main">
         <div className={`crossword-intro${results.configured ? ' crossword-intro-with-competition' : ''}`}>
         <header className="crossword-heading">
@@ -139,18 +155,16 @@ const Crossword = () => {
                 </div>
               ))}
             </div>
-            <label className="crossword-answer-label" htmlFor="crossword-answer">Type your answer for {selected.number} {selected.direction}</label>
-            <input id="crossword-answer" disabled={answerLocked} className="crossword-answer" value={currentCells.map(key => letters[key] || ' ').join('').trimEnd()}
-              onFocus={event => event.currentTarget.select()} onChange={event => writeAnswer(event.target.value)} autoComplete="off" autoCapitalize="characters" spellCheck={false}
-              aria-describedby="crossword-answer-help" />
-            <p id="crossword-answer-help" className="crossword-help">Or type directly on the grid. Arrow keys move; tap an intersection twice to switch direction.</p>
+            <input ref={mobileInputRef} disabled={answerLocked} className="sr-only" tabIndex={-1}
+              aria-label={`Answer for ${selected.number} ${selected.direction}`} value={currentCells.map(key => letters[key] || ' ').join('').trimEnd()}
+              onChange={event => writeAnswer(event.target.value)} autoComplete="off" autoCapitalize="characters" spellCheck={false} />
             <div className="crossword-actions">
               <button type="button" className="btn-outline" disabled={results.busy} onClick={async () => { if (checked) setChecked(false); else if (await results.check()) setChecked(true); }}>{checked ? 'Hide checks' : 'Check answers'}</button>
               <button type="button" disabled={answerLocked} className="btn-ghost" onClick={() => setConfirmReset(true)}>Start over</button>
             </div>
             {confirmReset && <div className="crossword-reset" role="group" aria-label="Confirm starting over">
               <p>Clear all your answers?</p>
-              <button type="button" className="btn-ghost" onClick={() => { setLetters({}); setChecked(false); setConfirmReset(false); }}>Yes, clear puzzle</button>
+              <button type="button" className="btn-ghost" onClick={() => { celebration.reset(); setLetters({}); setChecked(false); setConfirmReset(false); }}>Yes, clear puzzle</button>
               <button type="button" className="btn-ghost" onClick={() => setConfirmReset(false)}>Keep playing</button>
             </div>}
             <p className="crossword-progress" role="status">{complete ? 'You solved it! You know us by heart. ♡' : `${filled} of ${Object.keys(solution).length} squares filled${checked ? ' · Incorrect letters are marked with a dotted underline.' : ''}`}</p>

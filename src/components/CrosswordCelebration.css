@@ -1,0 +1,28 @@
+.crossword-celebration[role="dialog"] {
+  width: calc(100% - 32px);
+  max-width: 440px;
+  padding: 40px 28px 32px;
+  border-radius: 16px;
+  text-align: center;
+  background: hsl(var(--card));
+  border-color: hsl(var(--primary) / .35);
+}
+.crossword-celebration-heart { color: hsl(var(--terracotta)); font-size: 42px; line-height: 1; }
+.crossword-celebration .crossword-celebration-title { font-family: var(--font-editorial); font-size: clamp(32px, 7vw, 42px); font-weight: 400; }
+.crossword-celebration .crossword-celebration-description { font-size: 16px; line-height: 1.6; }
+.crossword-finish-time { display: block; margin-top: 20px; font-size: 22px; color: hsl(var(--foreground)); }
+.crossword-finish-time strong { font-variant-numeric: tabular-nums; }
+.crossword-time-label { display: block; font-size: 12px; }
+.crossword-celebration > .btn-outline { justify-self: center; margin-top: 8px; }
+.crossword-confetti { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+.crossword-confetti i { position: absolute; top: -20px; width: 8px; height: 14px; opacity: 0; animation: crossword-confetti-fall 3s ease-out both; }
+.crossword-confetti i:nth-child(3n) { border-radius: 50%; width: 9px; height: 9px; }
+@keyframes crossword-confetti-fall {
+  0% { opacity: 0; transform: translate3d(0, -80px, 0) rotate(0); }
+  10%, 65% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--drift), 110vh, 0) rotate(var(--turn)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crossword-confetti { display: none; }
+  .crossword-celebration[role="dialog"] { animation: none !important; }
+}
