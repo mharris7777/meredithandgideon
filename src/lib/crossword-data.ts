@@ -228,7 +228,7 @@ export const puzzle: { rows: number; cols: number; entries: Entry[] } = {
     },
     {
       "answer": "HANOIHOUSE",
-      "clue": "Where we're regulars",
+      "clue": "Vietnamese spot where we're regulars",
       "row": 13,
       "col": 0,
       "direction": "across",
