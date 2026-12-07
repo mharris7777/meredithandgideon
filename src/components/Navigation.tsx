@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
+import { RSVP_ENABLED } from "@/config/site";
 
 const links = [
   { to: "/hotel", label: "Hotel" },
   { to: "/registry", label: "Registry" },
-  { to: "/rsvp", label: "RSVP" },
+  ...(RSVP_ENABLED ? [{ to: "/rsvp", label: "RSVP" }] : []),
   { to: "/crossword", label: "Crossword" },
 ];
 

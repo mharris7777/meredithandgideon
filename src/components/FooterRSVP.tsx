@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { RSVP_ENABLED } from "@/config/site";
 
-const FooterRSVP = () => (
+const FooterRSVP = () => RSVP_ENABLED ? (
   <section className="py-48 md:py-64 lg:py-80 px-6">
     <div className="text-center max-w-2xl mx-auto">
       <motion.h2
@@ -25,6 +26,6 @@ const FooterRSVP = () => (
       </motion.div>
     </div>
   </section>
-);
+) : null;
 
 export default FooterRSVP;

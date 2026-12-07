@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { RSVP_ENABLED } from "@/config/site";
 
 const events = [
   {
@@ -30,7 +31,7 @@ const EventDetails = () => (
         </motion.div>
       ))}
 
-      <motion.div
+      {RSVP_ENABLED && <motion.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         transition={{ duration: 1.0 }}
@@ -40,7 +41,7 @@ const EventDetails = () => (
         <Link to="/rsvp" className="btn-ghost">
           RSVP →
         </Link>
-      </motion.div>
+      </motion.div>}
     </div>
   </section>
 );

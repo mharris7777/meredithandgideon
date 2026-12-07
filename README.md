@@ -54,3 +54,8 @@ No live RSVP was submitted and no private guest data was accessed during migrati
 3. With authorized Sheet access, confirm exactly one row in Website RSVPs, the eight field values, server timestamp and nonempty Submission ID. Repeat with declines and verify 0 guests/blank dietary. Remove only these test rows afterward.
 4. Test offline mode: no Thank You screen, an error appears, and entries remain available. Retry without reloading. Confirm no duplicate ID row if the first attempt reached the script.
 5. If the deployed Apps Script cannot return readable CORS responses to the site, verified browser confirmations require an appropriate backend/form service that relays and acknowledges writes. Do not switch to opaque `no-cors` and claim receipt. This is a remaining live-integration check, not a verified production submission.
+
+
+## RSVP visibility
+
+RSVP is temporarily hidden at the couple’s request. Keep it hidden until they explicitly ask to reopen it; no automatic reopening is scheduled. Set `RSVP_ENABLED` in `src/config/site.ts` to `true` and deploy to restore the navigation link, homepage prompt, event-details link, and RSVP route together. While disabled, saved `#/rsvp` links redirect to the homepage. The RSVP form, styling, backend integration, and existing responses are preserved. Public metadata currently uses general wedding information without advertising RSVP.
