@@ -16,7 +16,7 @@ export const puzzle: { rows: number; cols: number; entries: Entry[] } = {
     },
     {
       "answer": "URBANSTUDIES",
-      "clue": "What we share degrees In (G&M - College Major)",
+      "clue": "What we share degrees in (G&M - College Major)",
       "row": 20,
       "col": 10,
       "direction": "across",
