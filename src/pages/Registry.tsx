@@ -45,8 +45,7 @@ const Registry = () => (
       >
         <p className="overline mb-5">Our Full Registry</p>
         <p className="body-text mb-8">
-          We'd love to fill our home with gifts from the people we love. Check out our
-          Bloomingdale's registry to see what's available, and it'll be delivered straight to us.
+          We'd love to fill our home with gifts from the people we love.
         </p>
         <a
           href={REGISTRY_URL}
