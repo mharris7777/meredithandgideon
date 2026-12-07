@@ -3,12 +3,10 @@ import "./Hotel.css";
 
 import { motion } from "framer-motion";
 import Navigation from "@/components/Navigation";
-import PageHero from "@/components/PageHero";
 
 const Hotel = () => (
   <div className="min-h-screen wallpaper-page wallpaper-hotel hotel-page">
     <Navigation />
-    <PageHero />
 
     <section className="hotel-content pb-16 md:pb-24 px-6">
       <motion.div

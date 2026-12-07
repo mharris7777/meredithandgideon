@@ -1,8 +1,11 @@
+.hotel-page .hotel-content { padding-top: 100px; }
+@media (max-width: 767px) { .hotel-page .hotel-content { padding-top: 120px; } }
+
 @media (min-width: 1024px) {
   .hotel-page {
     display: grid;
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto;
     align-content: start;
     align-items: start;
     gap: 20px 28px;
@@ -11,32 +14,13 @@
     padding: 100px 32px 20px;
   }
 
-  .hotel-page > section:not(.hotel-content) {
-    grid-column: 1;
-    grid-row: 1;
-    padding: 0;
-    min-width: 0;
-  }
-
-  .hotel-page > section:not(.hotel-content) .polaroid-frame {
-    margin-bottom: 0;
-    padding: 10px 10px 28px;
-  }
-
-  .hotel-page > section:not(.hotel-content) img {
-    width: auto;
-    max-width: 100% !important;
-    max-height: min(34vh, 330px);
-    object-fit: contain;
-  }
-
   .hotel-page .hotel-content {
     display: contents;
   }
 
   .hotel-page .hotel-accommodations {
     grid-column: 1;
-    grid-row: 2;
+    grid-row: 1;
     width: 100%;
     max-width: none;
     margin: 0;
@@ -45,7 +29,7 @@
 
   .hotel-page .hotel-details {
     grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-row: 1;
     width: 100%;
     max-width: none;
     margin: 0;
