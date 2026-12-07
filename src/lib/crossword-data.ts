@@ -219,7 +219,7 @@ export const puzzle: { rows: number; cols: number; entries: Entry[] } = {
     },
     {
       "answer": "MATZOBALLSOUP",
-      "clue": "Ultimate Comfort Food",
+      "clue": "B&H Dairy is our favorite place to get it (G&M - Jewish Food)",
       "row": 10,
       "col": 0,
       "direction": "across",
