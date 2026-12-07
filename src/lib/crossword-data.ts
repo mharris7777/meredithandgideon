@@ -120,7 +120,7 @@ export const puzzle: { rows: number; cols: number; entries: Entry[] } = {
     },
     {
       "answer": "BEYONCE",
-      "clue": "Meredith’s Queen",
+      "clue": "Renaissance Queen (M - Celebrity)",
       "row": 1,
       "col": 22,
       "direction": "down",
