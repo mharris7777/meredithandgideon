@@ -1,5 +1,6 @@
 .orbit-stage {
   position: relative;
+  isolation: isolate;
   display: grid;
   place-items: center;
   height: clamp(310px, 45vw, 480px);
