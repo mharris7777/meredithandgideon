@@ -53,7 +53,10 @@ const HeroSection = () => {
           transition={{ duration: 1.2, delay: 1.4 }}
           className="text-4xl md:text-6xl lg:text-8xl font-serif text-primary text-center"
         >
-          ♡
+          <svg viewBox="0 0 32 32" className="block mx-auto h-[1em] w-[1em]" aria-hidden="true" focusable="false">
+            <path d="M16 27C13 23 4 16 4 10.5C4 3.5 13 3 16 10C19 3 28 3.5 28 10.5C28 16 19 23 16 27Z" fill="none" stroke="#F8ECDD" strokeWidth="2.8" strokeLinejoin="round" />
+            <path d="M16 27C13 23 4 16 4 10.5C4 3.5 13 3 16 10C19 3 28 3.5 28 10.5C28 16 19 23 16 27Z" fill="none" stroke="#E06E3E" strokeWidth="1.3" strokeLinejoin="round" />
+          </svg>
         </motion.p>
         <DateSection />
       </motion.div>
