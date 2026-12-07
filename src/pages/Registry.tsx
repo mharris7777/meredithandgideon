@@ -31,8 +31,8 @@ const Registry = () => (
           Our Wish List
         </h1>
         <p className="body-text">
-          Your presence at our wedding is the greatest gift of all. For those who have
-          asked, we're registered at Bloomingdale's.
+          Your presence at our wedding is the greatest gift of all. For those interested
+          in getting us a gift, we are registered at Bloomingdale's.
         </p>
       </motion.div>
 
