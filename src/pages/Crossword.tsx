@@ -133,8 +133,8 @@ const Crossword = () => {
           <p className="overline">ACROSS OUR UNIVERSE</p>
           <h1>Meredith &amp; Gideon</h1>
           <p>How well do you know us? Solve all 33 clues.</p>
-          <p className="crossword-hint">Tap a clue or square to begin. Selecting a connected clue shades its related answers. Use letters only—no spaces, accents, or punctuation.</p>
-          {results.configured && <button type="button" className="btn-ghost mt-4 text-sm" onClick={() => document.getElementById(results.attempt ? 'crossword-leaderboard' : 'crossword-results')?.scrollIntoView({ block: 'start' })}>
+          <p className="crossword-hint">Tap a clue or square to begin.</p>
+          {results.configured && <button type="button" className="inline-block text-foreground font-sans hover:opacity-70 transition-opacity duration-300 mt-4 text-sm" onClick={() => document.getElementById(results.attempt ? 'crossword-leaderboard' : 'crossword-results')?.scrollIntoView({ block: 'start' })}>
             {results.attempt ? 'View your results and leaderboard →' : 'Play for a score →'}
           </button>}
         </header>
