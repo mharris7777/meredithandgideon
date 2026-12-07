@@ -15,6 +15,7 @@ const Crossword = () => {
   const [checked, setChecked] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);
+  const layoutRef = useRef<HTMLDivElement>(null);
   const results = useCrosswordResults(letters, setLetters, () => { setLetters({}); setChecked(false); requestAnimationFrame(() => gridRef.current?.scrollIntoView({ block: "center" })); });
   const scoreSubmitted = Boolean(results.attempt?.submittedAt);
   const answerLocked = scoreSubmitted || Boolean(results.attempt && (!results.ready || results.busy));
@@ -26,6 +27,22 @@ const Crossword = () => {
   useEffect(() => {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(letters)); } catch { /* The puzzle still works without storage. */ }
   }, [letters]);
+
+  useEffect(() => {
+    const layout = layoutRef.current;
+    const board = gridRef.current;
+    const selectedClue = layout?.querySelector<HTMLElement>('.crossword-selected');
+    if (!layout || !board || !selectedClue) return;
+    const matchPuzzleHeight = () => {
+      const height = board.getBoundingClientRect().bottom - selectedClue.getBoundingClientRect().top;
+      layout.style.setProperty('--crossword-clues-height', `${height}px`);
+    };
+    const observer = new ResizeObserver(matchPuzzleHeight);
+    observer.observe(board);
+    observer.observe(selectedClue);
+    matchPuzzleHeight();
+    return () => observer.disconnect();
+  }, []);
 
   const chooseEntry = (entry: Entry) => {
     setSelected(entry);
@@ -96,7 +113,7 @@ const Crossword = () => {
         </header>
         <CrosswordCompetition results={results} />
         </div>
-        <div className="crossword-layout">
+        <div className="crossword-layout" ref={layoutRef}>
           <section className="crossword-play" aria-label="Crossword puzzle">
             <div className="crossword-selected" aria-live="polite">
               <span className="overline">{selected.number} {selected.direction} · {selected.answer.length} letters</span>

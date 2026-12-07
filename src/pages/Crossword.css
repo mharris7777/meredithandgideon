@@ -67,3 +67,18 @@
 @media (max-width: 899px) {
   .crossword-intro .crossword-competition { margin-top: 24px; }
 }
+
+/* Keep both desktop clue lists aligned with the selected clue and puzzle grid. */
+@media (min-width: 768px) {
+  .crossword-clues {
+    height: var(--crossword-clues-height, auto);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 14px;
+    padding: 18px 14px;
+  }
+  .crossword-clues > section { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+  .crossword-clues h2 { font-size: 24px; margin-bottom: 8px; }
+  .crossword-clues ol { min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-gutter: stable; }
+  .crossword-clues li { margin-bottom: 1px; }
+  .crossword-clues li button { gap: 6px; padding: 3px 4px; font-size: 13px; line-height: 1.3; }
+}
